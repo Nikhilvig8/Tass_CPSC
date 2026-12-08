@@ -210,6 +210,9 @@ namespace InputOutput
                 Response.Clear();
                 Response.StatusCode = 404;
                 Response.TrySkipIisCustomErrors = true;
+                // Checkmarx "Missing_HSTS_Header": Response.Clear() above drops headers already set, so the
+                // 404 page written below would go out without HSTS - set it again explicitly here.
+                Response.AddHeader("Strict-Transport-Security", HstsHeaderValue);
                 Response.ContentType = "text/html";
                 try { Response.WriteFile(Server.MapPath("~/NotFound.html")); }
                 catch { Response.Write("<h1>404 - Page not found</h1>"); }
