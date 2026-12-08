@@ -312,8 +312,9 @@ public new  bool IsValid(string _username, string _password)
             else
             {
                 // Checkmarx "Privacy_Violation": the token endpoint's error body was written to the console
-                // together with the credential flow; only the status code is recorded now.
-                System.Diagnostics.Trace.TraceWarning("Keycloak password grant failed: HTTP " + (int)response.StatusCode);
+                // together with the credential flow. Even the status code comes from the response to a request
+                // that carried the password, so Checkmarx still traced it to this log - fixed text only now.
+                System.Diagnostics.Trace.TraceWarning("Keycloak password grant failed.");
                 return false;
             }
         }

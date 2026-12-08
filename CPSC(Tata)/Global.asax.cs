@@ -99,12 +99,11 @@ namespace InputOutput
 
             // Checkmarx "Missing_HSTS_Header": set explicitly on the redirect response as well (the
             // site-wide header comes from Web.config <customHeaders>).
-            Response.AppendHeader("Strict-Transport-Security", HstsHeaderValue);
+            Response.AppendHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
             Response.RedirectPermanent(target.ToString(), false);
             Context.ApplicationInstance.CompleteRequest();
         }
 
-        private const string HstsHeaderValue = "max-age=31536000; includeSubDomains";
         private static readonly Regex SafeHostPattern = new Regex(@"^[A-Za-z0-9](?:[A-Za-z0-9\-\.]{0,251}[A-Za-z0-9])?$", RegexOptions.Compiled);
 
         // VAPT "Missing HTTP Security Headers" (rescan): removes 'unsafe-inline' from script-src.
@@ -191,7 +190,7 @@ namespace InputOutput
             // response (browsers ignore it over plain HTTP, so that is harmless), and Web.config's
             // <customHeaders> entry was aligned to the same value so only one policy is ever sent.
             response.Headers.Remove("Strict-Transport-Security");
-            response.Headers.Add("Strict-Transport-Security", HstsHeaderValue);
+            response.Headers.Add("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
         }
 
         // Global catch-all: fires for the original unhandled exception before customErrors' redirect,
@@ -212,7 +211,7 @@ namespace InputOutput
                 Response.TrySkipIisCustomErrors = true;
                 // Checkmarx "Missing_HSTS_Header": Response.Clear() above drops headers already set, so the
                 // 404 page written below would go out without HSTS - set it again explicitly here.
-                Response.AddHeader("Strict-Transport-Security", HstsHeaderValue);
+                Response.AddHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
                 Response.ContentType = "text/html";
                 try { Response.WriteFile(Server.MapPath("~/NotFound.html")); }
                 catch { Response.Write("<h1>404 - Page not found</h1>"); }
