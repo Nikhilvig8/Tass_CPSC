@@ -144,14 +144,18 @@
             height: 637px;
         }
 
+        /* BS3 floated every .col-md-* column; BS5 columns only sit side by side inside a .row,
+           so these two (not in a row) stacked and the login form fell to the left under the logo. */
         .left-side {
             width: 68%;
+            float: left;
         }
 
         .right-side {
             /*background: #da1f26;*/
             height: 100%;
             width: 32%;
+            float: left;
         }
 
         .right-top {
@@ -166,6 +170,8 @@
 
         .form-group-css {
             width: 80%;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .username {
